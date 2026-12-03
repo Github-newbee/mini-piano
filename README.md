@@ -30,18 +30,6 @@
 
 两种版本均无需安装 Go 或 Viva CLI。
 
-从源码运行需要 [Go 1.26 或更新版本](https://go.dev/dl/)。在仓库根目录执行：
-
-```powershell
-go run ./cmd/piano
-```
-
-也可以在启动时打开本地曲目：
-
-```powershell
-go run ./cmd/piano -open "D:\Music\example.mid"
-```
-
 ## 使用指南
 
 ### 弹第一段旋律
@@ -66,41 +54,6 @@ go run ./cmd/piano -open "D:\Music\example.mid"
 在「跟弹练习」中点「开始跟弹」，等音符底端到达判定线时按键。金色是左手，绿色是右手；长音要按到尾端，练习不会替你弹奏。窗口失焦时自动暂停，跳转进度会重置分数。
 
 窗口、音量、音色和曲库等设置在退出时保存到 `%AppData%\MiniPiano\settings.json`。如果没有声音，先检查 Windows 的声音输出设备和应用音量。
-
-## 开发
-
-首次构建需要下载 Go 依赖。单元测试不需要音频设备。
-
-各模块的职责、输入与音频处理流程见[架构说明](docs/ARCHITECTURE.md)。
-
-```powershell
-go test ./...
-go vet ./...
-```
-
-### 构建 Windows 下载包
-
-Viva CLI 由 [`go.mod`](go.mod) 锁定。在 Windows x64 的 PowerShell 中，从仓库根目录运行：
-
-```powershell
-.\scripts\package-windows.ps1
-```
-
-产物位于 `build/`，版本号由 [`viva.toml`](viva.toml) 的 `[app].version` 设置。
-
-如需同时生成安装程序，请安装 [NSIS](https://nsis.sourceforge.io/Download)，将 `makensis.exe` 所在目录加入 PATH，然后运行 `.\scripts\package-windows.ps1 -Installer`。
-
-### 发布到 GitHub
-
-分支推送和拉取请求会在 Windows 上运行测试、`go vet` 并构建安装程序和便携 ZIP。发布正式版时，先提交目标版本的 `viva.toml`，再为同一提交打上匹配的 `vX.Y.Z` 标签并推送。例如，发布 `0.1.1` 时运行：
-
-```powershell
-git tag -a v0.1.1 -m "Mini Piano 0.1.1"
-git push origin main
-git push origin v0.1.1
-```
-
-标签构建通过后，GitHub Actions 会创建 Release，生成更新说明，并将 Windows 安装程序和便携 ZIP 附在 **Assets** 下。
 
 ## 音色与许可
 
