@@ -1,0 +1,60 @@
+FluidR3-Pianos.sf2.gz — sampled piano subset of Fluid (R3) SoundFont 3.1
+
+Source: FluidR3_GM.sf2 from the upstream archive distributed by Debian:
+https://deb.debian.org/debian/pool/main/f/fluid-soundfont/fluid-soundfont_3.1.orig.tar.gz
+Archive SHA-256: 2621acaa1c78e4abdb24bdd163230cc577e61276936d6aa6e3180582142f0343
+License provenance: https://metadata.ftp-master.debian.org/changelogs/main/f/fluid-soundfont/fluid-soundfont_3.1-5.3_copyright
+
+This subset retains the unmodified samples and instrument programming for
+bank 0 programs 0 (Yamaha Grand Piano), 1 (Bright Yamaha Grand), and 4
+(Rhodes EP). Other presets and their unused sample data were removed, SoundFont
+indices were remapped, and the resulting SF2 was compressed with gzip.
+Embedded gzip SHA-256: 248317794c9c0dab119ce0801b6520233762afe9ebc124c44352803fb9cf136b
+No Debian packaging code is included.
+
+Upstream COPYING:
+
+Copyright (c) 2000-2002, 2008 Frank Wen <getfrank@gmail.com>
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+Credits from upstream README:
+
+Thanks to Toby Smithe for helping to get Fluid included in Ubuntu.
+
+Fluid was constructed in part from samples found in the public domain that I
+edited/cleaned/remixed/programmed and largely from recordings of my own and
+in conjunction with the people below who helped along the way:
+
+Suren M. Seron
+Scott Hanan
+Steve Aupperle
+Chris Gillman
+Alex Taubr
+Chris Prola
+Andrew Klenk
+Winfried Hubbe
+Dylan
+Tim
+Gort
+Uros Katic
+Ethan Winer (http://www.ethanwiner.com)

@@ -1,0 +1,10 @@
+[app]
+name = "迷你钢琴"
+id = "local.minipiano.desktop"
+version = "0.1.0"
+executable = "mini-piano"
+package = "./cmd/piano"
+icon = "internal/desktop/assets/mini-piano.png"
+
+[build]
+out = "build"
