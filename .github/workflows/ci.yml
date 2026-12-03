@@ -21,24 +21,47 @@ jobs:
           go-version-file: go.mod
       - run: go test ./...
       - run: go vet ./...
-      - name: Build Windows x64 portable ZIP
-        run: ./scripts/package-windows.ps1
+      - name: Install NSIS
+        run: |
+          choco install nsis -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "${env:ProgramFiles(x86)}\NSIS" >> $env:GITHUB_PATH
+      - name: Build Windows x64 installer and portable ZIP
+        run: ./scripts/package-windows.ps1 -Installer
+      - name: Test installer against portable ZIP
+        run: |
+          $installer = Get-Item build/mini-piano-*-windows-amd64-setup.exe
+          $archive = Get-Item build/mini-piano-*-windows-amd64.zip
+          $installDir = Join-Path $env:RUNNER_TEMP 'mini-piano-installed'
+          $portableDir = Join-Path $env:RUNNER_TEMP 'mini-piano-portable'
+          $process = Start-Process $installer.FullName -ArgumentList "/S /D=$installDir" -WindowStyle Hidden -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw "Installer exited with $($process.ExitCode)" }
+          Expand-Archive -LiteralPath $archive.FullName -DestinationPath $portableDir
+          foreach ($name in 'mini-piano.exe', 'LICENSE', 'FluidR3-Pianos.LICENSE.txt', 'THIRD_PARTY_NOTICES.txt') {
+            if ((Get-FileHash "$installDir/$name").Hash -ne (Get-FileHash "$portableDir/$name").Hash) {
+              throw "Installed $name differs from the portable ZIP"
+            }
+          }
       - name: Verify release version
         if: github.ref_type == 'tag'
         run: |
           if ($env:GITHUB_REF_NAME -cnotmatch '^v(\d+\.\d+\.\d+)$') {
             throw "Expected a release tag of the form vX.Y.Z"
           }
-          $archive = "build/mini-piano-$($Matches[1])-windows-amd64.zip"
-          if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) {
-            throw "Expected $archive. Check [app].version in viva.toml against the tag."
+          $stem = "build/mini-piano-$($Matches[1])-windows-amd64"
+          foreach ($file in "$stem-setup.exe", "$stem.zip") {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+              throw "Expected $file. Check [app].version in viva.toml against the tag."
+            }
           }
       - name: Save release package
         if: github.ref_type == 'tag'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-amd64
-          path: build/mini-piano-*-windows-amd64.zip
+          path: |
+            build/mini-piano-*-windows-amd64-setup.exe
+            build/mini-piano-*-windows-amd64.zip
           if-no-files-found: error
           compression-level: 0
 
@@ -58,6 +81,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
-          files: mini-piano-*-windows-amd64.zip
+          files: |
+            mini-piano-*-windows-amd64-setup.exe
+            mini-piano-*-windows-amd64.zip
           fail_on_unmatched_files: true
           generate_release_notes: true

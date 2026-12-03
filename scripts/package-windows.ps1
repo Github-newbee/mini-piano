@@ -1,4 +1,6 @@
 # Run from the repository root on Windows x64.
+param([switch]$Installer)
+
 $ErrorActionPreference = 'Stop'
 
 $goRoot = go env GOROOT
@@ -20,7 +22,8 @@ foreach ($module in ($modules | Where-Object { $_ } | Sort-Object -Unique)) {
 
 New-Item -ItemType Directory -Force -Path build | Out-Null
 [IO.File]::WriteAllText((Join-Path $PWD 'build/THIRD_PARTY_NOTICES.txt'), ($notices -join "`n`n"), [Text.UTF8Encoding]::new($false))
-go tool viva package --target windows --arch amd64 --format zip `
+$formats = if ($Installer) { 'nsis,zip' } else { 'zip' }
+go tool viva package --target windows --arch amd64 --format $formats `
     --file LICENSE=LICENSE `
     --file internal/audio/FluidR3-Pianos.LICENSE.txt=FluidR3-Pianos.LICENSE.txt `
     --file build/THIRD_PARTY_NOTICES.txt=THIRD_PARTY_NOTICES.txt

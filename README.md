@@ -23,7 +23,12 @@
 
 目前以 **Windows x64** 为主要使用平台。
 
-在 GitHub 仓库首页打开 **Releases**，进入最新版本，在 **Assets** 下下载 `mini-piano-<版本>-windows-amd64.zip`。解压后双击 `mini-piano.exe` 即可运行，无需安装 Go 或 Viva CLI。
+打开[最新发布页](https://github.com/Github-newbee/mini-piano/releases/latest)，在 **Assets** 中选择 Windows x64 下载：
+
+- **安装版**：下载 `mini-piano-<版本>-windows-amd64-setup.exe`，双击安装，然后在开始菜单打开「迷你钢琴」。
+- **便携版**：下载 `mini-piano-<版本>-windows-amd64.zip`，解压后双击 `mini-piano.exe`。
+
+两种版本均无需安装 Go 或 Viva CLI。
 
 从源码运行需要 [Go 1.26 或更新版本](https://go.dev/dl/)。在仓库根目录执行：
 
@@ -73,7 +78,7 @@ go test ./...
 go vet ./...
 ```
 
-### 构建 Windows 便携包
+### 构建 Windows 下载包
 
 Viva CLI 由 [`go.mod`](go.mod) 锁定。在 Windows x64 的 PowerShell 中，从仓库根目录运行：
 
@@ -83,17 +88,19 @@ Viva CLI 由 [`go.mod`](go.mod) 锁定。在 Windows x64 的 PowerShell 中，�
 
 产物位于 `build/`，版本号由 [`viva.toml`](viva.toml) 的 `[app].version` 设置。
 
+如需同时生成安装程序，请安装 [NSIS](https://nsis.sourceforge.io/Download)，将 `makensis.exe` 所在目录加入 PATH，然后运行 `.\scripts\package-windows.ps1 -Installer`。
+
 ### 发布到 GitHub
 
-分支推送和拉取请求会在 Windows 上运行测试、`go vet` 和 ZIP 构建。发布正式版时，先提交目标版本的 `viva.toml`，再为同一提交打上匹配的 `vX.Y.Z` 标签并推送。例如，发布 `0.1.0` 时运行：
+分支推送和拉取请求会在 Windows 上运行测试、`go vet` 并构建安装程序和便携 ZIP。发布正式版时，先提交目标版本的 `viva.toml`，再为同一提交打上匹配的 `vX.Y.Z` 标签并推送。例如，发布 `0.1.1` 时运行：
 
 ```powershell
-git tag -a v0.1.0 -m "Mini Piano 0.1.0"
+git tag -a v0.1.1 -m "Mini Piano 0.1.1"
 git push origin main
-git push origin v0.1.0
+git push origin v0.1.1
 ```
 
-标签构建通过后，GitHub Actions 会创建 Release，生成更新说明，并将 Windows 便携 ZIP 附在 **Assets** 下。
+标签构建通过后，GitHub Actions 会创建 Release，生成更新说明，并将 Windows 安装程序和便携 ZIP 附在 **Assets** 下。
 
 ## 音色与许可
 
